@@ -42,5 +42,5 @@ html.phone .reveal .slides section .card { padding: 10px 12px !important; }
 html.phone .reveal .slides section :is(.two, .two3, .two9, .three, .s10cols) > * { min-width: 0 !important; }
 html.phone .reveal .slides section .trow > :first-child:not(.c) { min-width: 50px !important; width: 50px !important; font-size: 12px !important; }
 html.phone .reveal .slides section .card:has(> .big) { flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; display: flex !important; }
-html.phone .reveal .slides section .big { font-size: 44px !important; line-height: 1 !important; }
+html.phone .reveal .slides section .card > .big { font-size: 44px !important; line-height: 1 !important; }
 html.phone .reveal .slides section .card:has(> .big) > :not(.big) { font-size: 15px !important; }
