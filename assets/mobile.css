@@ -1,0 +1,87 @@
+/* Phone (portrait) reading layout. Active only when the page adds class
+   "phone" to <html> (narrow portrait screens); Reveal is not started then,
+   and the slides are shown as one scrolling page at normal text size. */
+html.phone, html.phone body { height: auto !important; overflow: auto !important; }
+html.phone .reveal { height: auto !important; overflow: visible !important; touch-action: auto !important; }
+html.phone .reveal .slides {
+  position: static !important; width: auto !important; height: auto !important;
+  inset: auto !important; margin: 0 !important; transform: none !important; zoom: 1 !important;
+  display: block !important; pointer-events: auto !important; overflow: visible !important;
+}
+html.phone .reveal .slides > section {
+  position: relative !important; display: block !important; visibility: visible !important;
+  opacity: 1 !important; transform: none !important; top: auto !important; left: auto !important;
+  width: auto !important; height: auto !important; min-height: 0 !important;
+  box-sizing: border-box; overflow: hidden;
+  padding: 50px 16px 34px !important;
+  border-bottom: 1px solid var(--rule, #ddd);
+  font-size: 16px;
+}
+html.phone .reveal .slides > section::before { height: 30px !important; }
+html.phone .ptag { height: 30px !important; right: 16px !important; font-size: 10px !important; }
+html.phone .reveal .slides > section.title-slide { padding-top: 64px !important; }
+html.phone .reveal aside.notes,
+html.phone .reveal .controls, html.phone .reveal .progress,
+html.phone .reveal .backgrounds, html.phone .reveal .slide-number { display: none !important; }
+html.phone .reveal .fragment { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+
+/* everything fits the screen width; multi-column layouts stack */
+html.phone .reveal .slides section * { max-width: 100%; box-sizing: border-box; }
+html.phone .reveal .slides section [style*="width"] { width: auto !important; }
+html.phone .reveal .slides section svg { width: 100% !important; height: auto !important; }
+html.phone .reveal .slides section img { height: auto !important; }
+html.phone .reveal .slides section table { display: block; overflow-x: auto; width: 100% !important; }
+/* page-layout grids stack into one column; small diagram grids keep their shape */
+html.phone .reveal .slides section :is(.cols, .hw, .nums, .hy, .csr-top, .s10c, .g2, .g3, .g4, .trk, .stats, .hyp, .bt),
+html.phone .reveal .slides section [style*="grid-template-columns"] {
+  grid-template-columns: 1fr !important; gap: 14px !important;
+}
+html.phone .reveal .slides section :is(.cols, .hw, .nums, .hy, .csr-top, .s10c, .g2, .g3, .g4, .trk, .stats, .hyp, .bt) > *,
+html.phone .reveal .slides section [style*="grid-template-columns"] > * { grid-column: auto !important; grid-row: auto !important; }
+html.phone .reveal .slides section .tiles { grid-template-columns: 1fr 1fr !important; }
+html.phone .reveal .slides section .rbar { grid-template-columns: 110px 1fr !important; }
+html.phone .reveal .slides section .ins { grid-template-columns: 90px 1fr 1fr 1fr !important; font-size: 12px !important; }
+html.phone .reveal .slides section .arr { grid-template-columns: 64px auto !important; }
+html.phone .reveal .slides section .g4x4 { grid-template-columns: repeat(4, 40px) !important; grid-auto-rows: 40px !important; }
+html.phone .reveal .slides section .g4s { grid-template-columns: repeat(4, 34px) !important; grid-auto-rows: 28px !important; }
+html.phone .reveal .slides section .cl2 { font-size: 14px !important; }
+html.phone .reveal .slides section .cg:not(.g4x4):not(.g4s) .cl2 { width: 30px !important; height: 30px !important; min-width: 0 !important; }
+html.phone .reveal .slides section .rw { gap: 8px !important; }
+html.phone .reveal .slides section .rw .rl { min-width: 0 !important; width: auto !important; font-size: 13px !important; }
+
+/* things pinned to the slide bottom flow normally */
+html.phone .reveal .slides section .bot,
+html.phone .reveal .slides section [style*="bottom"],
+html.phone .reveal .slides section [style*="position:absolute"] { position: static !important; margin-top: 14px !important; }
+
+/* callouts and big-number cards */
+html.phone .reveal .callout, html.phone .reveal .callout.tk, html.phone .reveal .closing { font-size: 16px !important; line-height: 1.4 !important; }
+html.phone .reveal .nc { flex-direction: column; align-items: flex-start !important; gap: 6px !important; }
+html.phone .reveal .nc .nn { font-size: 40px !important; }
+html.phone .reveal .nc .nt { font-size: 15px !important; }
+html.phone .reveal .pn { right: 16px !important; bottom: 10px !important; font-size: 12px !important; }
+
+/* type scale for a ~375px screen */
+html.phone .reveal h1 { font-size: 34px !important; line-height: 1.1 !important; }
+html.phone .reveal h1.big { font-size: 40px !important; }
+html.phone .reveal h2 { font-size: 23px !important; line-height: 1.2 !important; }
+html.phone .reveal h3 { font-size: 18px !important; }
+html.phone .reveal p, html.phone .reveal li, html.phone .reveal td, html.phone .reveal th { font-size: 15px !important; line-height: 1.45 !important; }
+html.phone .reveal ul.sub li, html.phone .reveal .sub li { font-size: 13.5px !important; }
+html.phone .reveal .eyebrow, html.phone .reveal .kick { font-size: 11px !important; }
+
+/* slide 3: A × B = C row */
+html.phone .reveal .sp-row { flex-wrap: wrap !important; gap: 6px 8px !important; height: auto !important; }
+html.phone .reveal .sp-row .g4s { grid-template-columns: repeat(4, 22px) !important; grid-auto-rows: 22px !important; }
+html.phone .reveal .sp-row .cl2 { font-size: 10px !important; }
+html.phone .reveal .sp-l { font-size: 11px !important; }
+html.phone .reveal .sp-op { font-size: 22px !important; padding-bottom: 30px !important; }
+
+/* slide 4 / 5 / 6 cards */
+html.phone .reveal .hw .box { font-size: 15px !important; padding: 10px 14px !important; }
+html.phone .reveal .hw .box .h { font-size: 17px !important; }
+html.phone .reveal .pnl { padding: 10px 12px !important; }
+html.phone .reveal .pnl .ph { font-size: 17px !important; margin-bottom: 10px !important; }
+html.phone .reveal .pnl .ph span { font-size: 15px !important; }
+html.phone .reveal .pnl .pc { font-size: 14px !important; }
+html.phone .reveal .pnl .pc.r { font-size: 15px !important; }
